@@ -549,7 +549,7 @@ header.topbar,.page-header{border-bottom-color:transparent;}
 
 /* Listas: cada cuenta y cada movimiento es una tarjeta */
 .letter-head,.history-date-label{font-size:14px;font-weight:800;letter-spacing:0;}
-.account-card,.mov-row{background:var(--surface);border-radius:16px;margin-bottom:8px;padding:12px;box-shadow:var(--shadow);}
+.account-card,.mov-row{background:var(--surface);border-radius:16px;margin-bottom:12px;padding:12px;box-shadow:var(--shadow);}
 .account-card:active,.mov-row:active{background:var(--surface-alt);}
 .acc-circ{background:var(--accent-bg);border:none;color:var(--accent);font-weight:800;}
 .mov-icon{border-radius:12px;}
@@ -1106,3 +1106,36 @@ button.perfil-fila:active{background:var(--surface-alt);}
 .perfil-nota{font-size:13.5px;color:var(--text-faint);margin:8px 8px 0;line-height:1.45;}
 .perfil-hoja-cab{display:flex;align-items:center;gap:12px;padding:2px 0 14px;border-bottom:1px solid var(--border-soft);margin-bottom:4px;}
 .perfil-hoja .perfil-fila{padding:11px 2px;min-height:54px;}
+
+/* ============================================================
+   TEMA "OBSIDIANA CELESTE" (solo modo oscuro): todo del mismo gris azulado, las piezas salen del fondo
+   con una sombra suave (luz arriba a la izquierda, sombra abajo a la derecha) y el celeste del logo brilla.
+   Botones celestes con letra oscura (la letra blanca no se lee sobre el celeste).
+   ============================================================ */
+:root[data-tema="oscuro"]{
+  --bg:#1C1E24;--surface:#1C1E24;--surface-2:#24262D;--surface-alt:#20222A;--border:#2C2E36;--border-soft:rgba(255,255,255,.05);
+  --text:#ECEDF2;--text-dim:#9A9CA8;
+  --accent:#2EC5FF;--accent-solid:#2EC5FF;--accent-bg:rgba(46,197,255,.14);--on-accent:#0B1A22;--on-pagar:#0B1A22;
+  --pagar:#2EC5FF;--pagar-bg:rgba(46,197,255,.14);--tienda:#2EC5FF;--tienda-bg:rgba(46,197,255,.14);
+  --circulo:#2EC5FF;--circulo-bg:rgba(46,197,255,.14);
+  --relieve:-6px -6px 14px rgba(255,255,255,.045),7px 8px 16px rgba(0,0,0,.55);
+  --shadow:var(--relieve);
+}
+@media (prefers-color-scheme: dark){:root:not([data-tema="claro"]){
+  --bg:#1C1E24;--surface:#1C1E24;--surface-2:#24262D;--surface-alt:#20222A;--border:#2C2E36;--border-soft:rgba(255,255,255,.05);
+  --text:#ECEDF2;--text-dim:#9A9CA8;
+  --accent:#2EC5FF;--accent-solid:#2EC5FF;--accent-bg:rgba(46,197,255,.14);--on-accent:#0B1A22;--on-pagar:#0B1A22;
+  --pagar:#2EC5FF;--pagar-bg:rgba(46,197,255,.14);--tienda:#2EC5FF;--tienda-bg:rgba(46,197,255,.14);
+  --circulo:#2EC5FF;--circulo-bg:rgba(46,197,255,.14);
+  --relieve:-6px -6px 14px rgba(255,255,255,.045),7px 8px 16px rgba(0,0,0,.55);
+  --shadow:var(--relieve);
+}}
+:root[data-tema="oscuro"] :is(.account-card,.mov-row,.balance-block,.action-btn,.pdf-btn,.perfil-grupo,.user-card,.icon-btn,.avatar,.perfil-hero .perfil-av,.top-search,.total-head .mini-btn:not(.principal)){
+  border:none;border-radius:22px;box-shadow:var(--relieve);}
+:root[data-tema="oscuro"] .balance-block{border-radius:30px;}
+:root[data-tema="oscuro"] .top-search{border-radius:15px;}
+:root[data-tema="oscuro"] .balance-amount{text-shadow:0 0 18px currentColor;}
+:root[data-tema="oscuro"] .tabbar{border-top:none;box-shadow:0 -8px 20px rgba(0,0,0,.55);}
+:root[data-tema="oscuro"] .tab-btn.active .tab-ico{filter:drop-shadow(0 0 6px #2EC5FF);}
+:root[data-tema="oscuro"] :is(.total-head .mini-btn.principal,.btn-primary){box-shadow:0 0 18px rgba(46,197,255,.4),var(--relieve);}
+:root[data-tema="oscuro"] .balance-block,:root[data-tema="oscuro"] :is(#deudasView,#detailPage)[data-tipo="pagar"] .balance-block,:root[data-tema="oscuro"] #tiendaView .balance-block{background:var(--surface);}
