@@ -1139,3 +1139,15 @@ button.perfil-fila:active{background:var(--surface-alt);}
 :root[data-tema="oscuro"] .tab-btn.active .tab-ico{filter:drop-shadow(0 0 6px #2EC5FF);}
 :root[data-tema="oscuro"] :is(.total-head .mini-btn.principal,.btn-primary){box-shadow:0 0 18px rgba(46,197,255,.4),var(--relieve);}
 :root[data-tema="oscuro"] .balance-block,:root[data-tema="oscuro"] :is(#deudasView,#detailPage)[data-tipo="pagar"] .balance-block,:root[data-tema="oscuro"] #tiendaView .balance-block{background:var(--surface);}
+
+/* Avatares de clientes con iniciales: 8 colores (inicialesDe / colorAvatar en app.js).
+   Modo claro: tono más profundo para que la letra se lea; modo oscuro: tono vivo. Fondo = el mismo color, tenue. */
+.acc-av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:var(--rounded);font-weight:800;font-size:17px;letter-spacing:.01em;color:var(--av);
+  background:color-mix(in srgb,var(--av) 12%,transparent);}
+.av-0{--av:#0076A3}.av-1{--av:#6D4FD1}.av-2{--av:#1C8A5F}.av-3{--av:#B5541B}
+.av-4{--av:#B8326F}.av-5{--av:#8A6D00}.av-6{--av:#2F62C4}.av-7{--av:#0E7C70}
+:root[data-tema="oscuro"] .av-0{--av:#2EC5FF}:root[data-tema="oscuro"] .av-1{--av:#A78BFA}:root[data-tema="oscuro"] .av-2{--av:#4CC79A}:root[data-tema="oscuro"] .av-3{--av:#F59E66}
+:root[data-tema="oscuro"] .av-4{--av:#F472B6}:root[data-tema="oscuro"] .av-5{--av:#FACC15}:root[data-tema="oscuro"] .av-6{--av:#60A5FA}:root[data-tema="oscuro"] .av-7{--av:#2DD4BF}
+:root[data-tema="oscuro"] .acc-av{background:color-mix(in srgb,var(--av) 15%,transparent);box-shadow:-3px -3px 7px rgba(255,255,255,.04),4px 4px 9px rgba(0,0,0,.5);}
+.account-card{gap:12px;}

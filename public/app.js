@@ -483,6 +483,16 @@ function fmtTime(iso) { return new Date(iso).toLocaleTimeString('es-GT', { hour:
 function fmtDateShort(iso) { return new Date(iso).toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
 function fmtDateTimeShort(iso) { return new Date(iso).toLocaleString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' }); }
 const tiempoActividad = c => new Date(c.ultima_actividad || c.fecha_creacion || 0).getTime();
+// Avatar de cliente: hasta dos iniciales y uno de 8 colores que sale del nombre (siempre el mismo para el mismo nombre).
+function inicialesDe(nombre) {
+  const p = String(nombre || '?').trim().split(/\s+/).filter(Boolean);
+  return (p.slice(0, 2).map(x => [...x][0]).join('') || '?').toUpperCase();
+}
+function colorAvatar(nombre) {
+  let h = 0;
+  for (const ch of String(nombre || '').trim()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % 8;
+}
 function initialOf(name) { return (name || '?').trim().charAt(0).toUpperCase(); }
 function toast(msg) {
   const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
@@ -1617,6 +1627,7 @@ function accountCardHtml(c) {
   return `
     <div class="account-card ${selectMode ? 'selectable' : ''}" data-id="${c.id}">
       ${selectMode ? `<div class="select-check ${checked ? 'checked' : ''}" data-check="${c.id}">${checked ? ICONS.check : ''}</div>` : ''}
+      <div class="acc-av av-${colorAvatar(c.nombre)}" aria-hidden="true">${escapeHtml(inicialesDe(c.nombre))}</div>
       <div class="acc-name">${escapeHtml(c.nombre)}</div>
       <div class="acc-balance ${claseSaldo(c.balance, c.tipo)}">${saldoHtml(c.balance)}</div>
     </div>`;
